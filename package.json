@@ -1,0 +1,12 @@
+{
+  "name": "stageplay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live-Audio für Theater",
+  "scripts": {
+    "www": "node scripts/copy-www.js",
+    "android:sync": "node scripts/copy-www.js && npx cap sync android",
+    "android:open": "npm run android:sync && npx cap open android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug"
+  }
+}

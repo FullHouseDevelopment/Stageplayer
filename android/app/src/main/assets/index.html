@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d11" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Stageplay" />
+    <title>Stageplay</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="css/app.css?v=39" />
+  </head>
+  <body>
+    <script>
+      (function () {
+        if (!("serviceWorker" in navigator)) return;
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          return Promise.all(regs.map(function (reg) { return reg.unregister(); }));
+        }).then(function () {
+          return caches.keys();
+        }).then(function (keys) {
+          return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+        }).catch(function () {});
+      })();
+    </script>
+    <header class="app-header">
+      <div class="header-actions">
+        <button class="btn btn-show" id="show-mode" type="button" aria-pressed="false">Showmodus</button>
+        <button class="btn" id="options-toggle" type="button" aria-expanded="false" aria-controls="options-bar">Optionen</button>
+        <button class="btn" id="playlist-toggle" type="button" aria-expanded="false" aria-controls="playlist-bar">Playlist</button>
+        <button class="btn btn-add" id="add-btn" type="button">+ Audio</button>
+        <input id="file-input" type="file" accept=".mp3,.wav,.flac,.ogg,audio/*" multiple hidden />
+      </div>
+      <p id="status" class="status"><strong id="now-label">Bereit</strong></p>
+    </header>
+
+    <section id="options-bar" class="options-bar" hidden aria-label="Globale Optionen">
+      <label class="range-field">Transient: Anstieg (dB)
+        <input id="opt-transient" type="number" min="1" max="18" step="0.5" title="Zahl tippen oder senkrecht ziehen" />
+      </label>
+      <label class="range-field">Lautstärke pro Klick (dB)
+        <input id="opt-vol-step" type="number" min="0.5" max="6" step="0.5" title="Zahl tippen oder senkrecht ziehen" />
+      </label>
+    </section>
+
+    <section id="playlist-bar" class="playlist-bar" hidden aria-label="Playlist speichern">
+      <input id="playlist-name" class="playlist-name" type="text" placeholder="Playlist-Name" />
+      <button class="btn btn-save" id="save-playlist" type="button">Speichern</button>
+      <select id="playlist-select" class="playlist-select" aria-label="Gespeicherte Playlists">
+        <option value="">Gespeicherte Playlists</option>
+      </select>
+      <button class="btn" id="load-playlist" type="button">Laden</button>
+      <button class="btn btn-danger" id="delete-playlist" type="button">Löschen</button>
+    </section>
+
+    <p class="legend">
+      <span><i class="dot dot-playing"></i>läuft</span>
+      <span><i class="dot dot-paused"></i>pause</span>
+      <span><i class="dot dot-last"></i>zuletzt</span>
+    </p>
+    <p id="install-hint" class="install-hint" hidden>
+      Einmal zum Homescreen legen, danach offline. Audio bleibt nur auf diesem Handy.
+      <button type="button" id="install-dismiss" class="btn">OK</button>
+    </p>
+    <p id="error" class="error" role="alert"></p>
+    <div class="playlist-shell">
+      <main id="playlist" class="playlist"></main>
+    </div>
+
+    <div id="confirm-remove" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-remove-title">
+      <div class="dialog-card">
+        <p id="confirm-remove-title" class="dialog-title">Remove track?</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-save" id="confirm-yope">Yope</button>
+          <button type="button" class="btn btn-nope" id="confirm-nope">Nope</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loop-max-dialog" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="loop-max-title">
+      <div class="dialog-card">
+        <p id="loop-max-title" class="dialog-title">Max. Durchläufe</p>
+        <p class="dialog-hint">0 = unbegrenzt. Danach gilt Dann stop oder Dann weiter.</p>
+        <label class="range-field">Anzahl
+          <input id="loop-max-input" type="number" min="0" max="99" step="1" title="Zahl tippen oder senkrecht ziehen" />
+        </label>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-save" id="loop-max-ok">OK</button>
+          <button type="button" class="btn btn-nope" id="loop-max-cancel">Nope</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/app.js?v=39"></script>
+  </body>
+</html>
