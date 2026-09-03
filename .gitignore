@@ -1,5 +1,7 @@
 node_modules/
 www/
+Stageplay.apk
+*.apk
 android/.gradle/
 android/build/
 android/.idea/

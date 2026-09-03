@@ -14,11 +14,9 @@ The app runs in a local browser and as an **Android APK**. For rehearsals and sh
 
 ### Android APK
 
-After a successful build the installer sits in the project root:
+[**Download Stageplay.apk**](https://github.com/beverton/Stageplayer/releases/latest/download/Stageplay.apk) · [All releases](https://github.com/beverton/Stageplayer/releases/latest)
 
-**[Stageplay.apk](./Stageplay.apk)**
-
-1. Copy the APK to the phone (USB, Drive, mail).
+1. Download the APK from the latest GitHub Release and copy it to the phone (USB, Drive, mail).
 2. Open it and install. Android may ask for permission to install from this source.
 3. The first time you turn on **Show mode**, grant Do Not Disturb access so calls and banners stay quiet while **music still plays**.
 
@@ -28,7 +26,7 @@ To build the APK you need a JDK with `javac` (a JRE is not enough):
 build-apk.bat
 ```
 
-That syncs the web assets, builds debug, and copies the result to `Stageplay.apk`.
+That syncs the web assets, builds debug, and copies the result to `Stageplay.apk` in the project root (the file is not stored in git; each published build is attached to a [GitHub Release](https://github.com/beverton/Stageplayer/releases)).
 
 ### Run on a computer
 
@@ -66,11 +64,9 @@ Die App läuft im Browser (lokal) und als **Android-APK**. Für die Probe ist di
 
 ### Android-APK
 
-Nach einem erfolgreichen Build liegt die Installationsdatei im Projektroot:
+[**Stageplay.apk herunterladen**](https://github.com/beverton/Stageplayer/releases/latest/download/Stageplay.apk) · [Alle Releases](https://github.com/beverton/Stageplayer/releases/latest)
 
-**[Stageplay.apk](./Stageplay.apk)**
-
-1. APK aufs Handy kopieren (USB, Drive, Mail).
+1. APK vom neuesten GitHub-Release laden und aufs Handy kopieren (USB, Drive, Mail).
 2. Öffnen und installieren. Android fragt ggf. nach der Erlaubnis, Apps aus dieser Quelle zu installieren.
 3. Beim ersten **Showmodus** die Rechte für Nicht-Stören erlauben, damit Anrufe und Banner stumm bleiben, Musik aber weiterläuft.
 
@@ -80,7 +76,7 @@ Zum Erzeugen der APK (JDK mit `javac`, nicht nur JRE):
 build-apk.bat
 ```
 
-Das synchronisiert die Web-Assets, baut Debug und kopiert das Ergebnis nach `Stageplay.apk`.
+Das synchronisiert die Web-Assets, baut Debug und kopiert das Ergebnis nach `Stageplay.apk` im Projektroot (die Datei liegt nicht im Git; veröffentlichte Builds hängen am [GitHub-Release](https://github.com/beverton/Stageplayer/releases)).
 
 ### Am Rechner starten
 
